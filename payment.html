@@ -29,17 +29,18 @@ h1{font-size:24px;margin:0 0 8px}p{color:var(--muted);margin:0 0 6px;line-height
   <p class="en" id="en"></p>
 </div>
 <script>
-  var q = new URLSearchParams(location.search), ok = q.get('status') === 'paid', offer = q.get('offer') || '';
+  var q = new URLSearchParams(location.search), ok = q.get('status') === 'paid', offer = q.get('offer') || '', esim = q.get('esim') || '';
   document.getElementById('icon').className = 'icon ' + (ok ? 'ok' : 'bad');
   document.getElementById('icon').textContent = ok ? '✓' : '!';
   document.getElementById('title').textContent = ok ? 'تم الدفع بنجاح' : 'لم تتم عملية الدفع';
   document.getElementById('msg').textContent = ok
-    ? 'تم تأكيد حجزك، وبيتواصل معك الشريك لإرسال تفاصيل الرحلة.'
+    ? (esim ? 'تم الدفع، وشريحتك الإلكترونية تتجهز الحين. ارجع للتطبيق وبتلقى رمز التثبيت في صفحة الشريحة.' : 'تم تأكيد حجزك، وبيتواصل معك الشريك لإرسال تفاصيل الرحلة.')
     : 'ما انخصم أي مبلغ. ارجع للتطبيق وجرّب مرة ثانية.';
   document.getElementById('en').textContent = ok
-    ? 'Payment successful — your booking is confirmed.'
+    ? (esim ? 'Payment successful — your eSIM is being prepared. Open the app to install it.' : 'Payment successful — your booking is confirmed.')
     : 'Payment was not completed — no amount was charged.';
   if (/^[0-9a-f-]{36}$/i.test(offer)) document.getElementById('back').href = 'touristplus://offer/' + offer;
+  if (/^[0-9a-f-]{36}$/i.test(esim)) document.getElementById('back').href = 'touristplus://esim/' + esim;
 </script>
 </body>
 </html>
