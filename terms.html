@@ -36,7 +36,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>1. من نحن</h2>
 <ul>
 <li>TheTouristPlus منصة إلكترونية تملكها وتديرها شركة YAO لإدارة المشاريع (الكويت)، تربط المسافر بمكاتب سفر مرخّصة تقدّم له عروض أسعار لرحلته.</li>
-<li>المنصة وسيط تقني فقط؛ مكتب السفر هو مقدّم الخدمة (الطيران، الفنادق، وباقي الخدمات) والمسؤول عن تنفيذها.</li>
+<li>المنصة وسيط تقني فقط؛ مكتب السفر هو مقدّم الخدمة (الطيران، الفنادق، وباقي الخدمات) والمسؤول عن تنفيذها. ويُستثنى من ذلك الخدمات الإضافية التي تبيعها المنصة مباشرة (مثل شرائح eSIM والتذاكر والمواصلات والأنشطة)، فتكون المنصة هي البائع لها، ويقدّمها مزوّدون خارجيون تتعاقد معهم المنصة، وتخضع لشروطهم المعروضة قبل الدفع.</li>
 </ul>
 <h2>2. الحساب</h2>
 <ul>
@@ -52,9 +52,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>4. الدفع</h2>
 <ul>
 <li>يتم الدفع داخل التطبيق عبر بوابة دفع إلكترونية معتمدة، ولا نخزّن بيانات بطاقتك.</li>
-<li>السعر المعروض هو السعر الإجمالي للعرض، ولا تُضاف عليك رسوم من المنصة.</li>
+<li>السعر المعروض لك قبل الدفع هو السعر النهائي الإجمالي للحجز، ويشمل سعر المكتب الشريك ومقابل خدمات المنصة، ولا يُضاف إليه أي مبلغ بعد ذلك. ومقابل خدمات المنصة غير قابل للاسترداد عند إلغاء الحجز بطلب المسافر، ويُردّ كاملاً إذا أُلغي الحجز بسبب المكتب أو عدم توفر الخدمة أو بقرار رسمي أو قوة قاهرة.</li>
+<li>تتوفر وسائل الدفع بحسب بلد المسافر، وقد يختلف السعر النهائي بحسب وسيلة الدفع المختارة، ويظهر لك السعر النهائي كاملاً قبل إتمام الدفع.</li>
+<li>تصدر المنصة فاتورة الحجز باسمها بصفتها محصّلاً لقيمة الخدمة التي يقدّمها المكتب الشريك المرخّص، ولا يغيّر ذلك صفة المكتب مقدّماً للخدمة ومسؤولاً عن تنفيذها.</li>
 <li>الأسعار بالدينار الكويتي، ويتحمّل المسافر أي رسوم يفرضها بنكه على عمليات الدفع.</li>
-<li>السعر المعروض لك في التطبيق سعر إجمالي يشمل سعر المكتب الشريك ورسوم خدمة المنصة. رسوم الخدمة مبلغ ثابت لكل حجز مقابل استخدام المنصة وخدماتها، ولا تُسترد إلا إذا أُلغي الحجز بسبب عدم توفر الخدمة أو من طرف المكتب.</li>
 <li>لا يُعتبر الحجز مؤكداً إلا بعد نجاح الدفع وتأكيد المكتب.</li>
 <li>يُقرّ المسافر بأن تأكيد الحجز يعتمد على توفر الغرف والمقاعد والخدمات لدى الفنادق وشركات الطيران والوكلاء الخارجيين وقت تنفيذ الحجز، وأن الأسعار والتوفر قابلة للتغيير من قِبلهم. لذلك يؤكد المكتب السعر والتوفر بعد قبولك للعرض، ولا يتاح الدفع إلا بعد هذا التأكيد، وأي تغيير في السعر لا يُعتمد إلا بموافقتك.</li>
 <li>لا يتحمّل التطبيق ولا المكتب الشريك أي مسؤولية عن أي تأخير في تأكيد الحجز أو إصداره، أو عن أي ضرر أو تكلفة تنتج عن هذا التأخير، إذا كان سببه عدم توفر الغرفة أو الخدمة لدى الفندق أو الوكيل الخارجي أو تأخرهم في الرد، أو تأخر المسافر في الدفع أو في تقديم البيانات والمستندات المطلوبة.</li>
@@ -67,19 +68,21 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <li>الفنادق: يوضّح المكتب في عرضه لكل فندق هل الحجز قابل للإلغاء المجاني (وحتى أي تاريخ) أو غير قابل للاسترداد، ويُطبَّق ما ورد في العرض الذي قبلته.</li>
 <li>تذاكر الطيران: تخضع لسياسة شركة الطيران في الإلغاء والتغيير والاسترداد، وتتم المراجعة مع شركة الطيران أو المكتب.</li>
 <li>المبالغ المستحقة للاسترداد تُعاد بنفس وسيلة الدفع خلال المدة التي يحددها مزوّد الدفع.</li>
+<li>وفي حال إلغاء الرحلة من شركة الطيران أو بقرار من الإدارة العامة للطيران المدني، يُردّ لك المبلغ المستحق وفق تعاميمها النافذة.</li>
 <li>إذا ألغى المكتب حجزاً مؤكداً أو تعذّر عليه تنفيذه لسبب يرجع إليه، يحق لك استرداد كامل المبلغ المدفوع عن الخدمات غير المنفّذة.</li>
-<li>الخدمات الإضافية (مثل تذاكر المباريات، تأجير السيارات، الرحلات البحرية، تذاكر ديزني، والتزلج) غير قابلة للاسترداد بعد الدفع. وبموافقتك على هذه الشروط فإنك توافق على ذلك.</li>
+<li>الخدمات الإضافية (مثل تذاكر المباريات، تأجير السيارات، الرحلات البحرية، تذاكر ديزني، المواصلات، والتزلج) غير قابلة للاسترداد بعد الدفع، باستثناء شرائح eSIM وفق ما يلي. وبموافقتك على هذه الشروط فإنك توافق على ذلك.</li>
 <li>شرائح الإنترنت (eSIM): يحق لك استرداد المبلغ كاملاً إذا لم تُثبَّت الشريحة ولم تُفعَّل، بشرط تقديم طلب الاسترداد خلال 180 يوماً من تاريخ الشراء. ولا يمكن استرداد المبلغ بعد تثبيت الشريحة أو تفعيلها، أو بعد مرور 180 يوماً من تاريخ الشراء.</li>
 </ul>
 <h2>6. جوازات السفر والتأشيرات</h2>
 <ul>
 <li>أنت مسؤول عن صحة بيانات المسافرين وصلاحية الجوازات والتأشيرات والمتطلبات الصحية ومتطلبات الدخول للوجهة.</li>
-<li>تُشارك بيانات المسافرين وصور الجوازات ومستندات طلب التأشيرة مع المكتب الذي حجزت معه فقط ولغرض تنفيذ الحجز.</li>
+<li>تُشارك بيانات المسافرين وصور الجوازات ومستندات طلب التأشيرة مع المكتب الذي حجزت معه فقط ولغرض تنفيذ الحجز. وعند شراء خدمة إضافية، نشارك مع مزوّد الخدمة البيانات اللازمة لتنفيذها فقط (مثل الاسم ورقم الجوال وبيانات الرحلة)، ولا يُسمح له باستخدامها لأي غرض آخر.</li>
 <li>قبول التأشيرة أو رفضها قرار خاص بالسفارة أو الجهة المختصة وحدها، ولا علاقة للتطبيق أو الشركة المشغّلة له أو المكتب بأي موافقة تخص التأشيرة.</li>
 </ul>
-<h2>7. الخدمات الإضافية أثناء السفر</h2>
+<h2>7. الخدمات الإضافية</h2>
 <ul>
-<li>يصدر التطبيق فاتورة كل خدمة إضافية مدفوعة باسمه، وتُحفظ مع تفاصيل الحجز في «فواتيري» أثناء السفر وبعده.</li>
+<li>يمكنك شراء الخدمات الإضافية من التطبيق مستقلةً أو مع حجزك، دون الحاجة إلى طلب رحلة. وتصدر المنصة فاتورة كل خدمة مدفوعة باسمها، وتُحفظ في «فواتيري».</li>
+<li><strong>كود الشريك:</strong> يمكنك إدخال كود شريك لمكتب سفر خلال 7 أيام من تسجيلك وقبل أول حجز مدفوع، ويمنحك خصماً على شرائح eSIM وفق ما يظهر في التطبيق. وإدخال الكود لا يكشف لك هوية أي مكتب يقدّم عروضاً على طلباتك.</li>
 </ul>
 <h2>8. الاستخدام المقبول</h2>
 <ul>
@@ -90,9 +93,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>9. حدود المسؤولية</h2>
 <ul>
 <li>لا تتحمّل المنصة مسؤولية تأخير أو إلغاء الرحلات، أو مستوى الفنادق والخدمات، أو أي تقصير من المكتب أو شركة الطيران أو أي مزوّد آخر.</li>
-<li>نساعدك في التواصل مع المكتب وحل الشكاوى، وفي كل الأحوال لا تتجاوز مسؤوليتنا قيمة العمولة التي حصلت عليها المنصة من حجزك.</li>
+<li>نساعدك في التواصل مع المكتب وحل الشكاوى. وفي جميع الأحوال، ومع عدم الإخلال بحقك في استرداد المبالغ المستحقة لك وفق هذه الشروط، لا تتجاوز مسؤولية المنصة عن أي ضرر غير مباشر قيمةَ المبالغ التي حصلت عليها المنصة لنفسها من الحجز المعني، ولا يسري هذا الحد على الغش أو الخطأ الجسيم.</li>
 <li>لا يتحمّل أي طرف مسؤولية التأخير أو عدم التنفيذ بسبب القوة القاهرة، مثل الكوارث الطبيعية والأوبئة وإغلاق الأجواء والقرارات الحكومية.</li>
-<li>لتقديم شكوى: راسلنا عبر info@thetouristplus.com خلال 30 يوماً من انتهاء الرحلة، وسنرد خلال 7 أيام عمل.</li>
+<li>لتقديم شكوى: راسلنا عبر info@thetouristplus.com، ويُفضَّل تقديمها خلال 30 يوماً من انتهاء الرحلة لتسهيل التحقق منها، وسنرد خلال 7 أيام عمل.</li>
 </ul>
 <h2>10. الخصوصية</h2>
 <ul>
@@ -114,7 +117,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>1. Who we are</h2>
 <ul>
 <li>TheTouristPlus is an online platform owned and operated by YAO for Project Management (Kuwait). It connects travelers with licensed travel agencies that send price offers for their trips.</li>
-<li>The platform is a technical intermediary only; the travel agency is the provider of the service (flights, hotels and other services) and is responsible for delivering it.</li>
+<li>The platform is a technical intermediary only; the travel agency is the provider of the service (flights, hotels and other services) and is responsible for delivering it. The exception is additional services the platform sells directly (such as eSIMs, tickets, transfers and activities): the platform is their seller, they are delivered by third-party providers contracted by the platform, and they are subject to those providers' terms shown before payment.</li>
 </ul>
 <h2>2. Your account</h2>
 <ul>
@@ -130,9 +133,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>4. Payment</h2>
 <ul>
 <li>Payment is made in the app through an approved online payment gateway. We do not store your card details.</li>
-<li>The price shown is the total price of the offer; the platform adds no fees for you.</li>
+<li>The price shown to you before payment is the final total price of the booking. It includes the partner agency's price and the consideration for the platform's services, and nothing is added after that. The consideration for the platform's services is non-refundable if the booking is cancelled at the traveler's request, and is refunded in full if the booking is cancelled because of the agency, unavailability of the service, an official decision or force majeure.</li>
+<li>Payment methods depend on the traveler's country, and the final price may differ by the payment method chosen; the full final price is shown to you before you pay.</li>
+<li>The platform issues the booking invoice in its own name as the collector of the value of a service provided by a licensed partner travel agency; this does not change the agency's role as the service provider responsible for delivering it.</li>
 <li>Prices are in Kuwaiti dinars; any fees your bank charges on payments are yours.</li>
-<li>The price shown in the app is a total that includes the partner agency's price and the platform service fee. The service fee is a fixed amount per booking for using the platform and its services, and is refunded only if the booking is cancelled because the service is unavailable or by the agency.</li>
 <li>A booking is confirmed only after a successful payment and the agency's confirmation.</li>
 <li>The traveler acknowledges that a booking depends on the availability of rooms, seats and services with hotels, airlines and external suppliers at the time of booking, and that their prices and availability may change. The agency therefore confirms price and availability after you accept an offer; payment opens only after that confirmation, and any price change applies only with your approval.</li>
 <li>Neither the app nor the partner agency is liable for any delay in confirming or issuing a booking, or for any loss or cost resulting from such delay, where it is caused by the unavailability of the room or service with the hotel or external supplier or their late response, or by the traveler's delay in paying or providing the required details and documents.</li>
@@ -145,19 +149,21 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <li>Hotels: for each hotel the agency states in its offer whether the booking has free cancellation (and until which date) or is non-refundable. The terms of the offer you accepted apply.</li>
 <li>Flight tickets follow the airline's policy for cancellation, changes and refunds, handled with the airline or the agency.</li>
 <li>Refundable amounts are returned to the same payment method within the period set by the payment provider.</li>
+<li>If the trip is cancelled by the airline or by a decision of the Directorate General of Civil Aviation, the amount due is refunded to you according to its circulars in force.</li>
 <li>If the agency cancels a confirmed booking or cannot deliver it for reasons on its side, you are entitled to a full refund of the amount paid for the services not delivered.</li>
-<li>Add-on services (such as match tickets, car rental, cruises, Disney tickets and skiing) are non-refundable once paid. By accepting these terms you agree to this.</li>
+<li>Add-on services (such as match tickets, car rental, cruises, Disney tickets, transfers and skiing) are non-refundable once paid, except eSIMs as set out below. By accepting these terms you agree to this.</li>
 <li>Travel eSIMs: you are entitled to a full refund if the eSIM has not been installed or activated, provided you request the refund within 180 days of purchase. No refund is possible once the eSIM is installed or activated, or after 180 days from purchase.</li>
 </ul>
 <h2>6. Passports and visas</h2>
 <ul>
 <li>You are responsible for the accuracy of traveler details and for valid passports, visas, health and entry requirements of the destination.</li>
-<li>Traveler details, passport copies and visa application documents are shared only with the agency you booked with, for the purpose of the booking.</li>
+<li>Traveler details, passport copies and visa application documents are shared only with the agency you booked with, for the purpose of the booking. When you buy an additional service, we share with its provider only the data needed to deliver it (such as name, mobile number and trip details), and the provider may not use it for any other purpose.</li>
 <li>Visa approval or refusal is decided by the embassy or the competent authority alone. The app, its operating company and the agency have no part in any visa decision.</li>
 </ul>
-<h2>7. Extra services during your trip</h2>
+<h2>7. Additional services</h2>
 <ul>
-<li>The app issues an invoice in its own name for every paid extra service, kept with your booking details in "My invoices" during and after your trip.</li>
+<li>You can buy additional services in the app on their own or with your booking, without a trip request. The platform issues an invoice in its own name for every paid service, kept in "My invoices".</li>
+<li><strong>Partner code:</strong> you can enter a travel agency's partner code within 7 days of signing up and before your first paid booking; it gives you a discount on eSIMs as shown in the app. Entering a code does not reveal to you the identity of any agency making offers on your requests.</li>
 </ul>
 <h2>8. Acceptable use</h2>
 <ul>
@@ -168,9 +174,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>9. Limits of liability</h2>
 <ul>
 <li>The platform is not responsible for delayed or cancelled trips, the standard of hotels and services, or any failure by the agency, the airline or any other provider.</li>
-<li>We help you reach the agency and resolve complaints. In all cases our liability does not exceed the commission the platform received from your booking.</li>
+<li>We help you reach the agency and resolve complaints. In all cases, and without prejudice to your right to recover amounts due to you under these terms, the platform's liability for any indirect damage does not exceed the amounts the platform received for itself from the booking concerned; this limit does not apply to fraud or gross negligence.</li>
 <li>No party is liable for delay or non-performance caused by force majeure, such as natural disasters, epidemics, airspace closures and government decisions.</li>
-<li>To make a complaint, email info@thetouristplus.com within 30 days of the end of the trip; we reply within 7 working days.</li>
+<li>To make a complaint, email info@thetouristplus.com, preferably within 30 days of the end of the trip so it can be checked more easily; we reply within 7 working days.</li>
 </ul>
 <h2>10. Privacy</h2>
 <ul>
