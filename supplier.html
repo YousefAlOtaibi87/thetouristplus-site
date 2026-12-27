@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TheTouristPlus — Booking request</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0B3D91">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--blue:#0B3D91;--red:#C0392B;--green:#1F8A4C;--ink:#0F172A;--mist:#F1F5F9;--muted:#64748B}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--mist);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);padding:20px}
+.card{background:#fff;border-radius:20px;padding:30px 26px;max-width:460px;width:100%;box-shadow:0 20px 50px rgba(15,23,42,.08)}
+.mark{width:48px;height:48px;display:block;margin:0 0 14px}
+h1{font-size:22px;margin:0 0 6px}p{color:var(--muted);margin:0 0 10px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:15px}td{padding:6px 0;vertical-align:top}td:first-child{color:var(--muted);width:42%}
+label{display:block;font-weight:600;margin:6px 0}input,textarea{width:100%;font:inherit;padding:12px;border:1px solid #CBD5E1;border-radius:10px}
+textarea{min-height:90px}
+button{display:block;width:100%;margin-top:14px;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}.ok{background:var(--green)}.no{background:var(--red)}.link{background:none;color:var(--blue);margin-top:8px;padding:6px}
+.msg{padding:12px 14px;border-radius:10px;margin-top:14px;font-weight:600}.msg.good{background:#E8F5EE;color:var(--green)}.msg.bad{background:#FDECEA;color:var(--red)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0B3D91"/><text x="32" y="41" text-anchor="middle" font-family="Arial" font-weight="700" font-size="27" fill="#fff">T+</text></svg>
+  <h1 id="title">Booking request</h1>
+  <p id="sub">Loading…</p>
+  <table id="info" class="hide"></table>
+  <div id="accept" class="hide">
+    <label for="ref">Your confirmation number</label>
+    <input id="ref" maxlength="80" autocomplete="off">
+    <button class="ok" id="doAccept">Accept booking</button>
+    <button class="link" id="toDecline">I cannot do this booking</button>
+  </div>
+  <div id="decline" class="hide">
+    <label for="reason">Reason (for example: no car available at this time)</label>
+    <textarea id="reason" maxlength="300"></textarea>
+    <p>The guest will be refunded in full.</p>
+    <button class="no" id="doDecline">Decline booking</button>
+    <button class="link" id="toAccept">Back to accept</button>
+  </div>
+  <div id="out" class="msg hide"></div>
+</div>
+<script>
+(function () {
+  var FN = 'https://eyuezkeuxobuvakqpwlu.supabase.co/functions/v1/transfers';
+  var q = new URLSearchParams(location.search), token = q.get('t') || '', $ = function (id) { return document.getElementById(id); };
+  function show(id, on) { $(id).classList.toggle('hide', !on); }
+  function say(text, good) { var o = $('out'); o.textContent = text; o.className = 'msg ' + (good ? 'good' : 'bad'); }
+  function call(body) {
+    body.token = token;
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._status = r.status; return d; }); });
+  }
+  function row(k, v) {
+    if (!v && v !== 0) return;
+    var tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td');
+    a.textContent = k; b.textContent = String(v); tr.appendChild(a); tr.appendChild(b); $('info').appendChild(tr);
+  }
+  function done(v) {
+    show('accept', false); show('decline', false);
+    if (v.status === 'confirmed') say('This booking is confirmed' + (v.supplier_ref ? ' (' + v.supplier_ref + ')' : '') + '. Thank you.', true);
+    else if (v.status === 'declined' || v.status === 'refunded') say('This booking was declined and the guest is refunded. Nothing more is needed.', true);
+    else say('This booking is no longer waiting for your answer. For any question, reply to our e-mail.', false);
+  }
+  function mode(m) { show('accept', m === 'accept'); show('decline', m === 'decline'); }
+  if (!/^[0-9a-f-]{36}$/i.test(token)) { $('sub').textContent = 'This link is not valid. Please reply to our e-mail instead.'; return; }
+  call({ action: 'supplier_view' }).then(function (v) {
+    if (v._status !== 200) { $('sub').textContent = 'This link is not valid. Please reply to our e-mail instead.'; return; }
+    $('title').textContent = (v.test ? '[TEST] ' : '') + 'Booking request ' + v.ref;
+    $('sub').textContent = 'The guest has paid in full. Please confirm whether you can do this booking.';
+    row('Service', v.service); row('Date', v.date); row('Pickup time (local)', v.time); row('Flight', v.flight);
+    row('Passengers', v.pax); row('Luggage', v.bags != null ? v.bags + ' bags' : ''); row('Net rate', v.net);
+    show('info', true);
+    if (v.status !== 'awaiting_supplier') return done(v);
+    mode(q.get('a') === 'decline' ? 'decline' : 'accept');
+  }).catch(function () { $('sub').textContent = 'Something went wrong. Please try again, or reply to our e-mail.'; });
+  $('toDecline').onclick = function () { mode('decline'); };
+  $('toAccept').onclick = function () { mode('accept'); };
+  function act(btn, body) {
+    btn.disabled = true;
+    call(body).then(function (d) {
+      btn.disabled = false;
+      if (d.ok) return done({ status: body.action === 'supplier_accept' ? 'confirmed' : 'declined', supplier_ref: body.supplier_ref });
+      if (d.error === 'bad_status') return done(d);
+      say(d.error === 'need_ref' ? 'Please enter your confirmation number.' : d.error === 'need_reason' ? 'Please write a short reason.' : 'Something went wrong. Please try again, or reply to our e-mail.', false);
+    }).catch(function () { btn.disabled = false; say('Something went wrong. Please try again, or reply to our e-mail.', false); });
+  }
+  $('doAccept').onclick = function () {
+    var ref = $('ref').value.trim();
+    if (!ref) return say('Please enter your confirmation number.', false);
+    act(this, { action: 'supplier_accept', supplier_ref: ref });
+  };
+  $('doDecline').onclick = function () {
+    var reason = $('reason').value.trim();
+    if (reason.length < 3) return say('Please write a short reason.', false);
+    if (!confirm('Decline this booking? The guest will be refunded in full.')) return;
+    act(this, { action: 'supplier_decline', reason: reason });
+  };
+})();
+</script>
+</body>
+</html>
